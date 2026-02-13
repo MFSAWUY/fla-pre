@@ -1,0 +1,9 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-8.4.2, pluggy-1.5.0
+rootdir: D:\VSCode_data\Python\fla-pre
+configfile: pytest.ini
+collected 5 items
+
+tests\test_flavor_model.py .....                                         [100%]
+
+============================== 5 passed in 2.45s ==============================

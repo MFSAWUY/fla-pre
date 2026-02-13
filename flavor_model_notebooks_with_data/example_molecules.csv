@@ -1,0 +1,11 @@
+smiles,flavor_intensity
+CCO,0.45
+CCCCO,0.60
+CC(=O)O,0.55
+CCN(CC)CC,0.70
+CC(C)O,0.50
+CCCCCCO,0.65
+CCOC(=O)C,0.48
+CCC(=O)O,0.52
+CC(C)CCO,0.62
+CCOCCO,0.58

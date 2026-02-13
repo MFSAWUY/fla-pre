@@ -1,0 +1,110 @@
+F...F                                                                    [100%]
+================================== FAILURES ===================================
+_________________________ test_load_dataset_tempfile __________________________
+
+tmp_path = WindowsPath('C:/Users/Tengyue Wu/AppData/Local/Temp/pytest-of-Tengyue Wu/pytest-2/test_load_dataset_tempfile0')
+
+    def test_load_dataset_tempfile(tmp_path):
+        p = tmp_path / "sample.csv"
+        p.write_text(SAMPLE_CSV)
+>       df = load_dataset(str(p))
+             ^^^^^^^^^^^^^^^^^^^^
+
+tests\test_flavor_model.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+flavor_model.py:54: in load_dataset
+    df = pd.read_csv(csv_path)
+         ^^^^^^^^^^^^^^^^^^^^^
+D:\anaconda3\envs\flavor\Lib\site-packages\pandas\io\parsers\readers.py:1026: in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+D:\anaconda3\envs\flavor\Lib\site-packages\pandas\io\parsers\readers.py:620: in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+D:\anaconda3\envs\flavor\Lib\site-packages\pandas\io\parsers\readers.py:1620: in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+D:\anaconda3\envs\flavor\Lib\site-packages\pandas\io\parsers\readers.py:1898: in _make_engine
+    return mapping[engine](f, **self.options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+D:\anaconda3\envs\flavor\Lib\site-packages\pandas\io\parsers\c_parser_wrapper.py:93: in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/parsers.pyx:574: in pandas._libs.parsers.TextReader.__cinit__
+    ???
+pandas/_libs/parsers.pyx:663: in pandas._libs.parsers.TextReader._get_header
+    ???
+pandas/_libs/parsers.pyx:874: in pandas._libs.parsers.TextReader._tokenize_rows
+    ???
+pandas/_libs/parsers.pyx:891: in pandas._libs.parsers.TextReader._check_tokenize_status
+    ???
+pandas/_libs/parsers.pyx:2053: in pandas._libs.parsers.raise_parser_error
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <encodings.utf_8.IncrementalDecoder object at 0x0000018976C8E210>
+input = b'Molecule_ID,SMILES,Flavor_Class,Odor_Preference,Hydrophobicity,Polarizability,Molecular_Weight,Boiling_Point,Flavor_...4\xcc\xcf\xe3,0.85,1.1,0.47,88.11,77.1,0.8\r\nMol_005,CCCCO,\xd3\xcd\xd6\xac\xcf\xe3,0.7,1.6,0.52,88.15,138.0,0.72\r\n'
+final = False
+
+>   ???
+E   UnicodeDecodeError: 'utf-8' codec can't decode byte 0xbe in position 135: invalid start byte
+
+<frozen codecs>:325: UnicodeDecodeError
+____________________________ test_train_model_runs ____________________________
+
+tmp_path = WindowsPath('C:/Users/Tengyue Wu/AppData/Local/Temp/pytest-of-Tengyue Wu/pytest-2/test_train_model_runs0')
+
+    def test_train_model_runs(tmp_path):
+        # write sample csv and run train_model to ensure it doesn't crash
+        p = tmp_path / "sample.csv"
+        p.write_text(SAMPLE_CSV)
+        # Should return model and splits
+>       model, splits, metrics = train_model(str(p), n_estimators=10, test_size=0.4, random_state=0)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_flavor_model.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+flavor_model.py:98: in train_model
+    df = load_dataset(csv_path)
+         ^^^^^^^^^^^^^^^^^^^^^^
+flavor_model.py:54: in load_dataset
+    df = pd.read_csv(csv_path)
+         ^^^^^^^^^^^^^^^^^^^^^
+D:\anaconda3\envs\flavor\Lib\site-packages\pandas\io\parsers\readers.py:1026: in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+D:\anaconda3\envs\flavor\Lib\site-packages\pandas\io\parsers\readers.py:620: in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+D:\anaconda3\envs\flavor\Lib\site-packages\pandas\io\parsers\readers.py:1620: in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+D:\anaconda3\envs\flavor\Lib\site-packages\pandas\io\parsers\readers.py:1898: in _make_engine
+    return mapping[engine](f, **self.options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+D:\anaconda3\envs\flavor\Lib\site-packages\pandas\io\parsers\c_parser_wrapper.py:93: in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/parsers.pyx:574: in pandas._libs.parsers.TextReader.__cinit__
+    ???
+pandas/_libs/parsers.pyx:663: in pandas._libs.parsers.TextReader._get_header
+    ???
+pandas/_libs/parsers.pyx:874: in pandas._libs.parsers.TextReader._tokenize_rows
+    ???
+pandas/_libs/parsers.pyx:891: in pandas._libs.parsers.TextReader._check_tokenize_status
+    ???
+pandas/_libs/parsers.pyx:2053: in pandas._libs.parsers.raise_parser_error
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <encodings.utf_8.IncrementalDecoder object at 0x0000018976D0A6F0>
+input = b'Molecule_ID,SMILES,Flavor_Class,Odor_Preference,Hydrophobicity,Polarizability,Molecular_Weight,Boiling_Point,Flavor_...4\xcc\xcf\xe3,0.85,1.1,0.47,88.11,77.1,0.8\r\nMol_005,CCCCO,\xd3\xcd\xd6\xac\xcf\xe3,0.7,1.6,0.52,88.15,138.0,0.72\r\n'
+final = False
+
+>   ???
+E   UnicodeDecodeError: 'utf-8' codec can't decode byte 0xbe in position 135: invalid start byte
+
+<frozen codecs>:325: UnicodeDecodeError
+=========================== short test summary info ===========================
+FAILED tests/test_flavor_model.py::test_load_dataset_tempfile - UnicodeDecode...
+FAILED tests/test_flavor_model.py::test_train_model_runs - UnicodeDecodeError...

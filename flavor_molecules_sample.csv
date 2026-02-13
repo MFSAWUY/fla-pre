@@ -1,0 +1,6 @@
+﻿Molecule_ID,SMILES,Flavor_Class,Odor_Preference,Hydrophobicity,Polarizability,Molecular_Weight,Boiling_Point,Flavor_Score
+Mol_001,CCO,酒香,0.8,1.2,0.45,46.07,78.37,0.75
+Mol_002,CC=O,青草香,0.6,0.8,0.38,44.05,20.2,0.6
+Mol_003,CCC(=O)C,果香,0.9,1.5,0.5,72.11,79.6,0.85
+Mol_004,CCOC(=O)C,奶香,0.85,1.1,0.47,88.11,77.1,0.8
+Mol_005,CCCCO,油脂香,0.7,1.6,0.52,88.15,138.0,0.72

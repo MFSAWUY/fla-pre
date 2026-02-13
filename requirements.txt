@@ -1,0 +1,4 @@
+pandas
+numpy
+scikit-learn
+# Note: rdkit is usually installed via conda on Windows. See README or instructions.

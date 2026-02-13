@@ -1,0 +1,11 @@
+molecule_id,smiles,flavor_intensity,flavor_class,description
+M1,CCO,0.68,alcohol,乙醇（轻微果香、刺激）
+M2,CCC=O,0.74,ketone,丙酮（刺鼻气味）
+M3,CC(=O)OC,0.82,ester, 乙酸甲酯（果香、甜）
+M4,CC(C)O,0.59,alcohol,异丙醇（溶剂味、低果香）
+M5,C1=CC=CC=C1,0.32,aromatic,苯（弱芳香）
+M6,CCCCC=O,0.77,aldehyde,己醛（青草香、油脂香）
+M7,CCOC(=O)C,0.85,ester,乙酸乙酯（强烈果香）
+M8,CC1=CC=CC=C1,0.65,aromatic,乙苯（甜香）
+M9,C1=CC=C(C=C1)CO,0.70,alcohol,苯乙醇（花香、蜂蜜香）
+M10,CCOC(=O)CC,0.80,ester,丙酸乙酯（果香）
